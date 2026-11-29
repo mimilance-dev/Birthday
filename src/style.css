@@ -1,0 +1,207 @@
+:root {
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  color: #fff7f2;
+  background: #251927;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+
+  --cream: #fff7f2;
+  --rose: #f0b4ba;
+  --muted-rose: #e6c6c5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button {
+  font: inherit;
+}
+
+.birthday-page {
+  position: relative;
+  display: flex;
+  min-height: 100vh;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 4rem 1.25rem 2rem;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgb(120 71 91 / 58%), transparent 48%),
+    linear-gradient(145deg, #251927 10%, #412537 54%, #211a2b 100%);
+  isolation: isolate;
+}
+
+.star-field {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  opacity: 0.6;
+  background-image:
+    radial-gradient(1px 1px at 12% 18%, #fff8f1 98%, transparent),
+    radial-gradient(1px 1px at 83% 13%, #f0b4ba 98%, transparent),
+    radial-gradient(2px 2px at 72% 42%, #fff8f1 98%, transparent),
+    radial-gradient(1px 1px at 19% 73%, #f0b4ba 98%, transparent),
+    radial-gradient(1px 1px at 91% 78%, #fff8f1 98%, transparent),
+    radial-gradient(1px 1px at 42% 9%, #fff8f1 98%, transparent);
+  background-size: 360px 340px;
+  mask-image: linear-gradient(transparent, #000 15%, #000 85%, transparent);
+}
+
+.hero {
+  width: min(100%, 46rem);
+  text-align: center;
+  animation: arrive 900ms ease-out both;
+}
+
+.heart-mark {
+  display: block;
+  margin-bottom: 1.25rem;
+  color: var(--rose);
+  font-family: Georgia, serif;
+  font-size: 3.5rem;
+  line-height: 1;
+  text-shadow: 0 0 32px rgb(240 180 186 / 65%);
+}
+
+.eyebrow,
+.note-kicker {
+  color: var(--rose);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.hero-title,
+.note-title {
+  font-family: "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  font-weight: 500;
+}
+
+.hero-title {
+  max-width: 12ch;
+  margin: 1.15rem auto;
+  font-size: clamp(2.8rem, 12vw, 5.8rem);
+  line-height: 1.04;
+  text-wrap: balance;
+}
+
+.hero-copy {
+  max-width: 33rem;
+  margin: 0 auto;
+  color: var(--muted-rose);
+  font-size: clamp(1rem, 3.8vw, 1.15rem);
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+
+.surprise-button {
+  min-height: 3.25rem;
+  margin-top: 2rem;
+  padding: 0.85rem 1.5rem;
+  border: 1px solid rgb(255 247 242 / 48%);
+  border-radius: 999px;
+  color: #2c1e2b;
+  background: var(--cream);
+  box-shadow: 0 8px 30px rgb(20 12 23 / 25%);
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.surprise-button:hover {
+  transform: translateY(-2px);
+  background: #f8d9d4;
+  box-shadow: 0 12px 34px rgb(20 12 23 / 34%);
+}
+
+.surprise-button:focus-visible {
+  outline: 3px solid var(--rose);
+  outline-offset: 4px;
+}
+
+.note-card {
+  width: min(100%, 36rem);
+  margin-top: 2.5rem;
+  padding: 2rem 1.5rem;
+  border: 1px solid rgb(255 247 242 / 20%);
+  border-radius: 1.25rem;
+  background: rgb(36 24 40 / 66%);
+  box-shadow: 0 18px 60px rgb(12 7 15 / 24%);
+  text-align: center;
+  animation: arrive 500ms ease-out both;
+}
+
+.note-card[hidden] {
+  display: none;
+}
+
+.note-kicker {
+  margin-top: 0;
+  font-size: 0.65rem;
+}
+
+.note-title {
+  margin: 0.75rem 0;
+  font-size: clamp(1.7rem, 7vw, 2.3rem);
+}
+
+.note-copy {
+  margin: 0;
+  color: var(--muted-rose);
+  line-height: 1.8;
+}
+
+.page-footer {
+  margin-top: 3rem;
+  color: rgb(255 247 242 / 60%);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (min-width: 600px) {
+  .birthday-page {
+    padding: 5rem 2rem 2rem;
+  }
+
+  .note-card {
+    padding: 2.5rem 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
